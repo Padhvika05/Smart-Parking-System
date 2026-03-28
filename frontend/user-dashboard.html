@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>User Dashboard | Smart Parking</title>
+  <link rel="stylesheet" href="css/user-dashboard_style.css">
+</head>
+<body>
+
+<script>
+/* ===============================
+   SESSION CHECK ONLY
+================================ */
+const user = JSON.parse(sessionStorage.getItem("user"));
+if (!user) {
+  window.location.href = "login.html";
+}
+</script>
+
+<!-- HEADER -->
+<header>
+  <h1>SMART PARKING SYSTEM</h1>
+  <p>User Dashboard</p>
+</header>
+
+<!-- MAIN -->
+<div class="container">
+  <div class="card">
+
+    <h2>Welcome, <span id="name">User</span> 👋</h2>
+
+    <div class="stats">
+      <div class="stat-box">
+        <h3 id="active">0</h3>
+        <p>Active Bookings</p>
+      </div>
+
+      <div class="stat-box">
+        <h3 id="past">0</h3>
+        <p>Past Bookings</p>
+      </div>
+    </div>
+
+    <button class="primary-btn" onclick="location.href='slots.html'">
+      View Parking Slots
+    </button>
+
+    <button class="logout-btn" onclick="logout()">Logout</button>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  © 2026 Smart Parking Solutions Pvt. Ltd.
+</footer>
+
+<script>
+/* ===============================
+   LOAD USER NAME
+================================ */
+document.getElementById("name").innerText =
+  user.full_name && user.full_name.trim() !== ""
+    ? user.full_name
+    : "User";
+
+/* ===============================
+   LOAD DASHBOARD STATS
+================================ */
+function loadStats() {
+  fetch(`http://localhost:3000/user/stats/${user.id}`)
+    .then(res => res.json())
+    .then(data => {
+      document.getElementById("active").innerText = data.active ?? 0;
+      document.getElementById("past").innerText = data.past ?? 0;
+    })
+    .catch(err => console.error(err));
+}
+
+/* Load immediately */
+loadStats();
+
+/* Auto refresh every 2 seconds */
+setInterval(loadStats, 2000);
+
+/* ===============================
+   LOGOUT
+================================ */
+function logout() {
+  sessionStorage.clear();
+  window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>

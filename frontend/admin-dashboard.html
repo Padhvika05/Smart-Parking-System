@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard | Smart Parking</title>
+  <link rel="stylesheet" href="css/admin-dashboard_style.css">
+</head>
+<body>
+
+<script>
+/* ===============================
+   SESSION CHECK (ADMIN ONLY)
+================================ */
+const admin = JSON.parse(sessionStorage.getItem("user"));
+if (!admin || admin.role !== "admin") {
+  window.location.href = "admin-login.html";
+}
+</script>
+
+<header>
+  <h1>SMART PARKING SYSTEM</h1>
+  <p>Administrator Dashboard</p>
+</header>
+
+<div class="container">
+  <div class="card">
+
+    <h2>Slot Management</h2>
+
+    <div class="grid" id="grid"></div>
+
+    <p class="note">
+      🟢 Free &nbsp;&nbsp;
+      🟡 Reserved &nbsp;&nbsp;
+      🔴 Occupied <br>
+      Admin can manually change slot status
+    </p>
+
+    <button class="logout-btn" onclick="logout()">Logout</button>
+
+  </div>
+</div>
+
+<footer>
+  © 2026 Smart Parking Solutions Pvt. Ltd.
+</footer>
+
+<script>
+/* ===============================
+   LOAD ALL SLOTS
+================================ */
+fetch("http://localhost:3000/parking")
+  .then(res => res.json())
+  .then(slots => {
+    const grid = document.getElementById("grid");
+    grid.innerHTML = "";
+
+    slots.forEach(s => {
+      const div = document.createElement("div");
+      div.className = `slot ${s.status}`;
+
+      div.innerHTML = `
+        <div class="slot-id">${s.slot_number}</div>
+        <div class="slot-status">${s.status}</div>
+
+        <div class="admin-actions">
+          <button onclick="setStatus(${s.slot_id}, 'free')">Free</button>
+          <button onclick="setStatus(${s.slot_id}, 'reserved')">Reserve</button>
+          <button onclick="setStatus(${s.slot_id}, 'occupied')">Occupy</button>
+        </div>
+      `;
+
+      grid.appendChild(div);
+    });
+  })
+  .catch(err => console.error(err));
+
+/* ===============================
+   UPDATE SLOT STATUS
+================================ */
+function setStatus(id, status) {
+  fetch(`http://localhost:3000/admin/mark-${status}/${id}`, {
+    method: "POST"
+  })
+  .then(() => {
+    // optional: immediate reload after action
+    location.reload();
+  });
+}
+
+/* ===============================
+   FORCE PAGE RELOAD EVERY 5 SECONDS
+================================ */
+setTimeout(() => {
+  location.reload();
+}, 5000);
+
+/* ===============================
+   LOGOUT
+================================ */
+function logout() {
+  sessionStorage.clear();
+  window.location.href = "admin-login.html";
+}
+</script>
+
+</body>
+</html>

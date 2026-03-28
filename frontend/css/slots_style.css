@@ -1,0 +1,212 @@
+/* ===============================
+   SMART PARKING – SLOTS PAGE
+   =============================== */
+
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* BODY */
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: linear-gradient(135deg, #f5f7fb, #e9edf5);
+  color: #222;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* HEADER */
+header {
+  background: #0a2540;
+  color: white;
+  padding: 28px 20px;
+  text-align: center;
+}
+
+header h1 {
+  font-size: 30px;
+  letter-spacing: 2px;
+  margin-bottom: 6px;
+}
+
+header p {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+/* CONTAINER */
+.container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+/* CARD */
+.card {
+  background: white;
+  border-radius: 14px;
+  padding: 36px 30px;
+  width: 100%;
+  max-width: 720px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+
+.card h2 {
+  font-size: 22px;
+  font-weight: 600;
+  color: #0a2540;
+  margin-bottom: 25px;
+}
+
+/* GRID (STRICT 4x2) */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+/* SLOT (FIXED SIZE & CENTERED CONTENT) */
+.slot {
+  border-radius: 12px;
+  padding: 20px 10px;
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px #e0e5ee;
+
+  /* KEY FIX */
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+
+/* SLOT TEXT */
+.slot-id {
+  font-size: 20px;
+  margin-bottom: 4px;
+}
+
+.slot-status {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+/* 🟢 FREE SLOT */
+.slot.free {
+  background: #e8f5e9;
+  color: #2e7d32;
+  cursor: default;   /* Arrow */
+}
+
+/* 🟡 RESERVED SLOT */
+.slot.reserved {
+  background: #fff9c4;
+  color: #8d6e00;
+  cursor: not-allowed;
+}
+
+/* 🔴 OCCUPIED SLOT */
+.slot.occupied {
+  background: #fdecea;
+  color: #c62828;
+  cursor: not-allowed;
+}
+
+/* SELECTED SLOT */
+.slot.selected {
+  outline: 3px solid #0a2540;
+}
+
+/* BOOKING NOTE */
+.note {
+  width: 100%;
+  background: #f0f6ff;
+  border-left: 4px solid #0a2540;
+  padding: 10px 12px;
+  font-size: 14px;
+  color: #333;
+  margin-bottom: 12px;
+  text-align: left;
+  border-radius: 6px;
+}
+
+/* BOOKING FORM */
+.booking-form {
+  margin-top: 20px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.booking-form input {
+  flex: 1;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+/* BUTTON */
+.card button {
+  width: 100%;
+  padding: 14px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(135deg, #0a2540, #133d6b);
+  color: white;
+  font-size: 16px;
+  font-weight: 500;
+  transition: 0.3s ease;
+}
+
+.card button:disabled {
+  background: #999;
+  cursor: not-allowed;
+}
+
+.card button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(10, 37, 64, 0.35);
+}
+
+/* FOOTER */
+footer {
+  background: white;
+  text-align: center;
+  padding: 16px;
+  font-size: 13px;
+  color: #666;
+  border-top: 1px solid #ddd;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.logout-btn {
+  margin-top: 25px;
+  width: 100%;
+  padding: 12px;
+  border-radius: 30px;
+  border: none;
+  background: #d9534f;
+  color: white;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.logout-btn:hover {
+  background: #c9302c;
+}
+

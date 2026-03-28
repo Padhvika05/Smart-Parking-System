@@ -1,0 +1,121 @@
+/* ===============================
+   SMART PARKING – ADMIN LOGIN
+   =============================== */
+
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* BODY */
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: linear-gradient(135deg, #f5f7fb, #e9edf5);
+  color: #222;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* HEADER */
+header {
+  background: #0a2540;
+  color: #ffffff;
+  padding: 28px 20px;
+  text-align: center;
+}
+
+header h1 {
+  font-size: 30px;
+  letter-spacing: 2px;
+  margin-bottom: 6px;
+}
+
+header p {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+/* CONTAINER */
+.container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+/* CARD */
+.card {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 36px 30px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+
+/* TITLE */
+.card h2 {
+  font-size: 22px;
+  font-weight: 600;
+  color: #0a2540;
+  margin-bottom: 25px;
+}
+
+/* INPUTS */
+.card input {
+  width: 100%;
+  padding: 13px 15px;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+  transition: 0.3s ease;
+}
+
+.card input:focus {
+  border-color: #0a2540;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(10, 37, 64, 0.15);
+}
+
+/* BUTTON */
+.card button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 10px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(135deg, #0a2540, #133d6b);
+  color: white;
+  font-size: 16px;
+  font-weight: 500;
+  transition: 0.3s ease;
+}
+
+.card button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(10, 37, 64, 0.35);
+}
+
+/* FOOTER */
+footer {
+  background: #ffffff;
+  text-align: center;
+  padding: 16px;
+  font-size: 13px;
+  color: #666;
+  border-top: 1px solid #ddd;
+}
+
+/* RESPONSIVE */
+@media (max-width: 480px) {
+  .card {
+    padding: 30px 22px;
+  }
+}

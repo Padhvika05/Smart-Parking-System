@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Parking Slots | Smart Parking</title>
+  <link rel="stylesheet" href="css/slots_style.css">
+</head>
+<body>
+
+<script>
+/* ===============================
+   SESSION CHECK
+================================ */
+const user = JSON.parse(sessionStorage.getItem("user"));
+if (!user) {
+  window.location.href = "login.html";
+}
+</script>
+
+<header>
+  <h1>SMART PARKING SYSTEM</h1>
+  <p>Select & Reserve Slot</p>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h2>Parking Slots</h2>
+
+    <div class="grid" id="grid"></div>
+
+    <p class="note">
+      🟢 Free &nbsp;&nbsp;
+      🟡 Reserved &nbsp;&nbsp;
+      🔴 Occupied <br>
+      ⏱ Slots auto-update without refresh
+    </p>
+
+    <input type="date" id="date">
+    <input type="time" id="endTime">
+
+    <button id="bookBtn" disabled>Book Selected Slot</button>
+    <button class="logout-btn" onclick="logout()">Logout</button>
+  </div>
+</div>
+
+<footer>© 2026 Smart Parking</footer>
+
+<script>
+/* ===============================
+   ELEMENT REFERENCES
+================================ */
+const grid = document.getElementById("grid");
+const bookBtn = document.getElementById("bookBtn");
+const dateInput = document.getElementById("date");
+const endTimeInput = document.getElementById("endTime");
+
+let selectedSlotId = null;
+
+/* ===============================
+   LOAD SLOTS
+================================ */
+function loadSlots() {
+  fetch("http://localhost:3000/parking")
+    .then(res => res.json())
+    .then(slots => {
+      grid.innerHTML = "";
+
+      slots.forEach(s => {
+        const div = document.createElement("div");
+        div.className = `slot ${s.status}`;
+
+        div.innerHTML = `
+          <div class="slot-id">${s.slot_number}</div>
+          <div class="slot-status">${s.status}</div>
+        `;
+
+        if (s.status === "free") {
+          div.style.cursor = "pointer";
+          div.onclick = () => selectSlot(div, s.slot_id);
+        } else {
+          div.style.cursor = "not-allowed";
+        }
+
+        grid.appendChild(div);
+      });
+    })
+    .catch(err => console.error("Slot load error:", err));
+}
+
+/* ===============================
+   SELECT SLOT
+================================ */
+function selectSlot(el, id) {
+  document.querySelectorAll(".slot.free")
+    .forEach(s => s.classList.remove("selected"));
+
+  el.classList.add("selected");
+  selectedSlotId = id;
+  bookBtn.disabled = false;
+}
+
+/* ===============================
+   BOOK SLOT
+================================ */
+bookBtn.onclick = () => {
+  const date = dateInput.value;
+  const endTime = endTimeInput.value;
+
+  if (!selectedSlotId || !date || !endTime) {
+    alert("Please select slot, date and end time");
+    return;
+  }
+
+  fetch("http://localhost:3000/parking/book", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      user_id: user.id,
+      slot_id: selectedSlotId,
+      reservation_date: date,
+      end_time: endTime
+    })
+  })
+  .then(res => {
+    if (!res.ok) return res.text().then(t => { throw t });
+    return res.text();
+  })
+  .then(msg => {
+    alert(msg);
+    selectedSlotId = null;
+    bookBtn.disabled = true;
+    loadSlots(); // immediate UI update
+  })
+  .catch(err => alert(err));
+};
+
+/* ===============================
+   AUTO REFRESH
+================================ */
+loadSlots();                 // initial load
+setInterval(loadSlots, 5000);
+
+/* ===============================
+   LOGOUT
+================================ */
+function logout() {
+  sessionStorage.clear();
+  window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>User Login | Smart Parking System</title>
+  <link rel="stylesheet" href="css/login_style.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <h1>SMART PARKING SYSTEM</h1>
+  <p>Secure User Access Portal</p>
+</header>
+
+<!-- MAIN CONTENT -->
+<div class="container">
+  <div class="card">
+    <h2>User Login</h2>
+
+    <input
+      type="email"
+      id="email"
+      placeholder="Enter your email"
+      required
+    >
+
+    <input
+      type="password"
+      id="password"
+      placeholder="Enter your password"
+      required
+    >
+
+    <button onclick="login()">Login</button>
+
+    <p id="error" style="color:red;margin-top:10px;"></p>
+
+    <p style="margin-top:15px;">
+      New user?
+      <a href="register.html">Register here</a>
+    </p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  © 2026 Smart Parking Solutions Pvt. Ltd.
+</footer>
+
+<!-- SCRIPT -->
+<script>
+function login() {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value.trim();
+  const error = document.getElementById("error");
+
+  error.innerText = "";
+
+  // Basic validation
+  if (!email || !password) {
+    error.innerText = "Please enter both email and password.";
+    return;
+  }
+
+  // Backend authentication
+  fetch("http://localhost:3000/auth/login", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      email: email,
+      password: password
+    })
+  })
+  .then(response => {
+    if (!response.ok) {
+      throw new Error("Invalid credentials");
+    }
+    return response.json();
+  })
+  .then(user => {
+    // Store session
+    sessionStorage.setItem("user", JSON.stringify(user));
+
+    // Redirect based on role
+    if (user.role === "admin") {
+      window.location.href = "admin-dashboard.html";
+    } else {
+      window.location.href = "user-dashboard.html";
+    }
+  })
+  .catch(() => {
+    error.innerText = "Invalid email or password.";
+  });
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Login | Smart Parking</title>
+  <link rel="stylesheet" href="css/admin-login_style.css">
+</head>
+<body>
+
+<header>
+  <h1>SMART PARKING SYSTEM</h1>
+  <p>Administrator Access</p>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h2>Admin Login</h2>
+
+    <input type="email" id="email" placeholder="Email" required>
+    <input type="password" id="password" placeholder="Password" required>
+
+    <button onclick="login()">Login</button>
+    <p id="error" style="color:red;margin-top:10px;"></p>
+  </div>
+</div>
+
+<footer>© 2026 Smart Parking Solutions Pvt. Ltd.</footer>
+
+<script>
+function login() {
+  fetch("http://localhost:3000/auth/login", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      email: email.value,
+      password: password.value
+    })
+  })
+  .then(res => {
+    if (!res.ok) throw new Error();
+    return res.json();
+  })
+  .then(user => {
+    if (user.role !== "admin") {
+      error.innerText = "Admin only access";
+      return;
+    }
+    sessionStorage.setItem("user", JSON.stringify(user));
+    location.href = "admin-dashboard.html";
+  })
+  .catch(() => {
+    error.innerText = "Invalid credentials";
+  });
+}
+</script>
+
+</body>
+</html>

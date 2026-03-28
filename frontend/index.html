@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart Parking System</title>
+  <link rel="stylesheet" href="css/index_style.css">
+</head>
+<body>
+
+<header>
+  <h1>SMART PARKING SYSTEM</h1>
+  <p>Intelligent • Automated • Reliable Parking</p>
+</header>
+
+<div class="container">
+
+  <div class="stats">
+    <div class="card">
+      <h3>Total Slots</h3>
+      <span id="total">0</span>
+    </div>
+
+    <div class="card">
+      <h3>Available Slots</h3>
+      <span id="free">0</span>
+    </div>
+
+    <div class="card">
+      <h3>Reserved Slots</h3>
+      <span id="reserved">0</span>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button onclick="location.href='login.html'">
+      User Login / Register
+    </button>
+    <button onclick="location.href='admin-login.html'">
+      Admin Login
+    </button>
+  </div>
+
+</div>
+
+<footer>
+  © 2026 Smart Parking Solutions Pvt. Ltd.
+</footer>
+
+<script>
+/* ===============================
+   LOAD SLOT SUMMARY
+================================ */
+fetch("http://localhost:3000/parking/summary")
+  .then(res => res.json())
+  .then(data => {
+    document.getElementById("total").innerText = data.total ?? 0;
+    document.getElementById("free").innerText = data.free ?? 0;
+    document.getElementById("reserved").innerText = data.reserved ?? 0;
+  })
+  .catch(err => console.error("Summary error:", err));
+
+/* ===============================
+   FORCE PAGE RELOAD EVERY 2 SECONDS
+================================ */
+setTimeout(() => {
+  location.reload();
+}, 2000);
+</script>
+
+</body>
+</html>

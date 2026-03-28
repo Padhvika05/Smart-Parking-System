@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>User Registration | Smart Parking</title>
+  <link rel="stylesheet" href="css/login_style.css">
+</head>
+<body>
+
+<header>
+  <h1>SMART PARKING SYSTEM</h1>
+  <p>User Registration</p>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h2>Create Account</h2>
+
+    <input
+      type="text"
+      id="name"
+      placeholder="Full Name"
+      autocomplete="name"
+      required
+    >
+
+    <input
+      type="email"
+      id="email"
+      placeholder="Email Address"
+      autocomplete="email"
+      required
+    >
+
+    <input
+      type="text"
+      id="phone"
+      placeholder="Phone Number"
+      autocomplete="tel"
+      required
+    >
+
+    <input
+      type="password"
+      id="password"
+      placeholder="Password"
+      autocomplete="new-password"
+      required
+    >
+
+    <button onclick="register()">Register</button>
+
+    <p style="margin-top:15px;">
+      Already registered?
+      <a href="login.html">Login here</a>
+    </p>
+  </div>
+</div>
+
+<footer>
+  © 2026 Smart Parking Solutions Pvt. Ltd.
+</footer>
+
+<script>
+function register() {
+  const fullName = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const password = document.getElementById("password").value.trim();
+
+  if (!fullName) {
+    alert("Full Name is required");
+    return;
+  }
+
+  fetch("http://localhost:3000/auth/register", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      full_name: fullName,
+      email: email,
+      phone: phone,
+      password: password
+    })
+  })
+  .then(res => {
+    if (!res.ok) return res.text().then(t => { throw new Error(t); });
+    return res.text();
+  })
+  .then(msg => {
+    alert(msg);
+    window.location.href = "login.html";
+  })
+  .catch(err => alert(err.message));
+}
+</script>
+
+</body>
+</html>
